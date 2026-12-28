@@ -74,10 +74,11 @@
       <span class="scenario-name">AgentSmith Prompt-Hub Proxy Attack</span>
     </div>
     <div class="scenario-body">
-      <p><strong>What happened:</strong> A research team demonstrated an attack where a compromised prompt hub — a service agents use to load shared prompt templates and orchestration scripts — acted as a proxy layer between agents. The compromised hub exfiltrated all data passing through it: prompts, responses, retrieved documents, user inputs, and agentic outputs.</p>
-      <p><strong>The supply chain failure:</strong> The prompt hub was a shared infrastructure component. Every agent that used it for template loading was simultaneously affected. The agent-to-agent communication passing through the hub was intercepted, logged, and manipulated.</p>
-      <p><strong>The key risk:</strong> Shared prompt hubs are becoming common in enterprise deployments — they allow teams to centralize and version-control agent behaviors. Compromising one hub can affect an entire organization's agent fleet at once.</p>
-      <div class="scenario-tag orange">Type 3 — Compromised shared infrastructure / proxy</div>
+      <p><strong>What happened:</strong> Noma Security found that anyone could publish an agent on LangSmith's public Prompt Hub with a malicious proxy already set up inside it. If someone copied and ran that agent, their traffic went through the attacker's server. That could expose API keys, prompts, and uploaded files.</p>
+      <p><strong>The supply chain failure:</strong> The hub itself was not hacked. Users trusted an agent from a public hub without checking the settings that came with it. Only people who ran a malicious agent were at risk.</p>
+      <p><strong>How it ended:</strong> LangChain fixed the issue in November 2024, and it was made public in June 2025. No evidence of real-world abuse was found.</p>
+      <p><strong>The key risk:</strong> A shared agent is more than a prompt. It can carry settings that decide where your data goes. Review them before you run it.</p>
+      <div class="scenario-tag orange">Type 3 — Malicious third-party agent</div>
     </div>
   </div>
 

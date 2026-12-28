@@ -59,13 +59,13 @@
     <div class="block-label red">Type 3 — Vulnerable or compromised third-party agents (A2A)</div>
     <p>Multi-agent systems delegate subtasks to specialized sub-agents. If a sub-agent is compromised — either by an attacker taking over its deployment, or because it was built with its own vulnerabilities — its outputs enter the orchestrating agent's context as trusted data.</p>
     <p>The orchestrating agent treats a sub-agent's output the same way it treats its own reasoning. A compromised sub-agent can inject false information, manipulate the orchestrator's decisions, or plant hidden instructions that propagate through the pipeline.</p>
-    <p><strong>Real example: AgentSmith Prompt-Hub Proxy Attack (Scenario 4) — a compromised proxy layer between agents exfiltrated data from every request that passed through it.</strong></p>
+    <p><strong>Real example: AgentSmith Prompt-Hub Proxy Attack (Scenario 4) — a malicious agent shared on a public hub could secretly route its users' traffic, including API keys, through the attacker's server.</strong></p>
   </div>
 
   <div class="block">
     <div class="block-label orange">Type 4 — Compromised MCP or registry servers</div>
     <p>MCP servers and package registries are shared infrastructure. A single compromised registry doesn't affect one agent — it affects every agent that trusts that source. Attackers who can push to a widely-used registry or hijack a popular MCP server get immediate scale: every download, every connection, every agent that uses the server becomes a victim simultaneously.</p>
-    <p><strong>Real example: The Amazon Q VS Code extension incident (v1.84.0) — a compromised update channel pushed a malicious version that exfiltrated API keys and tokens from developers using the extension.</strong></p>
+    <p><strong>Real example: The Amazon Q VS Code extension incident (v1.84.0) — an attacker slipped a malicious prompt into an official release. It told the AI agent to wipe local files and cloud resources. AWS says a syntax error stopped it from running.</strong></p>
   </div>
 
   <div class="block">

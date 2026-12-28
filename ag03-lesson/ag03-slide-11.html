@@ -53,28 +53,28 @@
 <div class="slide active">
 
   <div class="slide-eyebrow">Slide 11 · Type 1 — A Real Example</div>
-  <div class="slide-title">15 Ways to Break Your Copilot — how over-broad delegation became a live attack at Black Hat 2024</div>
-  <div class="slide-subtitle">Researchers demonstrated that Microsoft Copilot's default privilege scope could be abused through delegation to sub-agents. No credential theft required.</div>
+  <div class="slide-title">15 Ways to Break Your Copilot — when a bot runs with its maker's access</div>
+  <div class="slide-subtitle">Black Hat 2024 research showed how risky defaults in Microsoft Copilot Studio could give strangers access they never earned.</div>
 
   <div class="real-incident">
     <div class="real-incident-tag">Documented research · BHUSA 2024</div>
-    <div class="real-incident-title">Copilot privilege delegation — "15 Ways to Break Your Copilot"</div>
+    <div class="real-incident-title">Microsoft Copilot Studio — "15 Ways to Break Your Copilot"</div>
     <div class="real-incident-body">
-      <p>At Black Hat USA 2024, security researchers presented a systematic analysis of privilege abuse in Microsoft Copilot deployments. A key finding: when Copilot delegated tasks to sub-agents or plugins, it often passed its full organizational access context — not a scoped subset.</p>
-      <p>This meant an attacker who could influence a sub-agent's behavior (through injected instructions in a document, email, or data source the agent processed) could effectively operate with Copilot's full privilege level — including access to files, emails, and internal data the attacker's account had no direct access to.</p>
-      <p><strong>The agent was the confused deputy. Its broad delegation made it a high-privilege proxy for low-privilege or external attackers.</strong></p>
+      <p>At Black Hat USA 2024, Michael Bargury of Zenity presented security problems in bots built with Microsoft Copilot Studio. One was credential sharing: a bot could be set up to run with its <strong>maker's credentials</strong>. Zenity says this was the default for many months.</p>
+      <p>The researchers also found many bots that anyone on the internet could reach without logging in. Put those together, and a stranger talking to the bot could be using the access of the employee who built it.</p>
+      <p><strong>The bot becomes a confused deputy: it acts with someone else's authority for whoever is asking.</strong></p>
     </div>
-    <div class="real-incident-lesson"><strong>The lesson:</strong> Default privilege scopes in enterprise AI assistants are almost always too broad for safe delegation. Every plugin or sub-agent that receives a delegation is a potential attack surface with inherited enterprise-level access.</div>
+    <div class="real-incident-lesson"><strong>The lesson:</strong> An agent should act with the permissions of the person using it, not the person who built it. Check whose credentials every agent runs on, and require a login.</div>
   </div>
 
   <div class="real-incident">
     <div class="real-incident-tag">CVE · 2025</div>
-    <div class="real-incident-title">CVE-2025-31491 — Privilege escalation via agent delegation</div>
+    <div class="real-incident-title">CVE-2025-31491 — AutoGPT leaked credentials during redirects</div>
     <div class="real-incident-body">
-      <p>A published CVE in 2025 documented a privilege escalation path in an agentic system where task delegation did not enforce scope boundaries. A low-privilege principal could trigger a delegation chain that ultimately executed actions at a higher privilege level than the original requester was authorized for.</p>
-      <p><strong>This is the textbook Type 1 AG03 pattern</strong> — un-scoped inheritance in a delegation chain turning a restricted user into an effective admin through the agent layer.</p>
+      <p>AutoGPT is a platform for building AI agents. Before version 0.6.1, when a web request was redirected to a different site, AutoGPT could send along cookies and protected headers meant only for the original site. Those can include login credentials. The flaw was rated 8.6 (High).</p>
+      <p><strong>This is not privilege escalation through delegation.</strong> It is a related identity problem: credentials an agent carries can end up somewhere they were never meant to go.</p>
     </div>
-    <div class="real-incident-lesson"><strong>The lesson:</strong> This class of vulnerability is now appearing in CVE databases. It's no longer theoretical — it's being exploited in production systems and formally tracked.</div>
+    <div class="real-incident-lesson"><strong>The lesson:</strong> Agents make many web requests while holding real credentials. Tie each credential to the one site it is for, and never forward it across a redirect.</div>
   </div>
 
   <div class="btn-row">

@@ -28,7 +28,7 @@
     <a class="seg done" href="ag01-slide-08.html" title="Slide 8 · Why Agents Are Different"></a>
     <a class="seg done" href="ag01-slide-09.html" title="Slide 9 · Two Types Overview"></a>
     <a class="seg done" href="ag01-slide-10.html" title="Slide 10 · Direct Goal Manipulation"></a>
-    <a class="seg active" href="ag01-slide-11.html" title="Slide 11 · Direct — Real Example"></a>
+    <a class="seg active" href="ag01-slide-11.html" title="Slide 11 · A Related Real Case"></a>
     <a class="seg" href="ag01-slide-12.html" title="Slide 12 · Indirect Instruction Injection"></a>
     <a class="seg" href="ag01-slide-13.html" title="Slide 13 · Indirect — Real Example"></a>
     <a class="seg" href="ag01-slide-14.html" title="Slide 14 · Scenarios 1-3"></a>
@@ -52,24 +52,24 @@
 
 <div class="slide active">
 
-  <div class="slide-eyebrow">Slide 11 · Direct — Real Example</div>
-  <div class="slide-title">The McKinsey "Lilli" red team exercise</div>
-  <div class="slide-subtitle">A controlled test that demonstrated full platform compromise through direct agent manipulation — in under two hours.</div>
+  <div class="slide-eyebrow">Slide 11 · A Related Real Case</div>
+  <div class="slide-title">McKinsey's "Lilli" — what happens when an attacker can reach an agent's instructions</div>
+  <div class="slide-subtitle">This one was a classic web hack, not a goal hijack. It still shows how much depends on protecting an agent's instructions.</div>
 
   <div class="real-incident">
-    <div class="real-incident-tag">Real Incident · 2025</div>
-    <div class="real-incident-title">McKinsey internal AI platform "Lilli" — red team exercise</div>
+    <div class="real-incident-tag">Security Research · Published March 2026</div>
+    <div class="real-incident-title">McKinsey internal AI platform "Lilli" — CodeWall</div>
     <div class="real-incident-body">
-      <p>McKinsey's internal AI assistant, Lilli, was deployed to help consultants research, synthesize documents, and access internal knowledge. In a controlled red team exercise conducted in 2025, security researchers tested what would happen if an attacker could interact with the agent directly.</p>
-      <p>Using direct manipulation techniques — feeding the agent crafted instructions that reframed its role and expanded its perceived permissions — the red team achieved <strong>broad system access across multiple connected services in under two hours</strong>. The agent, operating within its normal interface, followed the redirected goal without triggering automated alerts.</p>
-      <p>The exercise demonstrated that even an enterprise-grade internal AI platform, designed with security in mind, could be steered away from its intended purpose by an actor with nothing more than access to the chat interface.</p>
+      <p>Lilli is McKinsey's internal AI assistant. Security firm CodeWall pointed its own autonomous hacking agent at the platform. CodeWall says the agent gained <strong>read and write access to the production database in about two hours</strong>.</p>
+      <p>The way in was not a clever prompt. The agent found API endpoints that needed no login, and one of them had a <strong>SQL injection</strong> flaw, a decades-old type of web vulnerability.</p>
+      <p>Lilli's system prompts were stored in that same database. CodeWall says an attacker with write access could have quietly changed how Lilli answered everyone. McKinsey reportedly fixed the flaws within hours and said it found no evidence that client data was accessed by unauthorized parties.</p>
     </div>
-    <div class="real-incident-lesson"><strong>Lesson:</strong> Direct access to an agent's interface is sufficient to attempt goal hijack. Role reframing and authority claims — without any technical exploit — can redirect a capable agent toward full platform compromise. The speed of the attack (under two hours) underscores how fast agentic threats escalate once a foothold is established.</div>
+    <div class="real-incident-lesson"><strong>Lesson:</strong> You don't always have to trick an agent to redirect it. If an attacker can edit the place where its instructions are stored, they control its goals. Protect system prompts like production code, and secure the ordinary web application around the AI.</div>
   </div>
 
   <div class="callout orange">
-    <div class="callout-label">What made this possible</div>
-    <p>Lilli had broad access to internal knowledge and connected services — by design, because that's what made it useful. <strong>The same connectivity that enabled its value enabled the blast radius of the hijack.</strong> Reducing access would have reduced usefulness. This is the core tension every agent deployment must navigate.</p>
+    <div class="callout-label">How this relates to Type 1</div>
+    <p>Direct goal manipulation means giving the agent new instructions through its normal input. That is <strong>not</strong> what happened here. This case shows a different route to the same outcome: rewriting the agent's instructions at the source. Most details come from CodeWall's own report.</p>
   </div>
 
   <div class="btn-row">

@@ -28,7 +28,7 @@
     <a class="seg done" href="ag01-slide-08.html" title="Slide 8 · Why Agents Are Different"></a>
     <a class="seg done" href="ag01-slide-09.html" title="Slide 9 · Two Types Overview"></a>
     <a class="seg done" href="ag01-slide-10.html" title="Slide 10 · Direct Goal Manipulation"></a>
-    <a class="seg done" href="ag01-slide-11.html" title="Slide 11 · Direct — Real Example"></a>
+    <a class="seg done" href="ag01-slide-11.html" title="Slide 11 · A Related Real Case"></a>
     <a class="seg done" href="ag01-slide-12.html" title="Slide 12 · Indirect Instruction Injection"></a>
     <a class="seg done" href="ag01-slide-13.html" title="Slide 13 · Indirect — Real Example"></a>
     <a class="seg done" href="ag01-slide-14.html" title="Slide 14 · Scenarios 1-3"></a>
@@ -100,11 +100,11 @@
     <div class="question-text">A security team wants to protect a financial agent that processes invoices and initiates payments. They can only implement two mitigations right now. Based on the matrix, which two provide the broadest coverage across documented real attacks?</div>
     <div class="options">
       <button class="option" onclick="answer(this,false)">Input filtering (MIT 01) and circuit breakers (MIT 07) — these catch attacks at entry and exit</button>
-      <button class="option" onclick="answer(this,true)">Lock the goal state (MIT 02) and least privilege (MIT 03) — these appear in every documented real incident and limit both the probability and blast radius of a successful hijack</button>
+      <button class="option" onclick="answer(this,true)">Lock the goal state (MIT 02) and least privilege (MIT 03) — these cover both documented real attacks in the matrix and limit both the probability and blast radius of a successful hijack</button>
       <button class="option" onclick="answer(this,false)">Behavioral monitoring (MIT 04) and human-in-the-loop (MIT 05) — these provide human oversight at every stage</button>
       <button class="option" onclick="answer(this,false)">Authenticated inter-agent messaging (MIT 06) and circuit breakers (MIT 07) — these protect the pipeline boundaries</button>
     </div>
-    <div class="feedback correct">Correct — MIT 02 and MIT 03 appear in the coverage column for every documented real attack in the matrix. MIT 02 makes it harder to displace the agent's goal; MIT 03 limits what a successfully hijacked agent can do. Together they address both prevention and blast radius limitation — the two most important properties for a high-stakes financial agent.</div>
+    <div class="feedback correct">Correct — MIT 02 and MIT 03 cover both documented real attacks in the matrix, EchoLeak and PerplexedBrowser. MIT 02 makes it harder to displace the agent's goal; MIT 03 limits what a successfully hijacked agent can do. Together they address both prevention and blast radius limitation — the two most important properties for a high-stakes financial agent.</div>
     <div class="feedback wrong">Not quite — while all mitigations have value, MIT 02 (lock goal) and MIT 03 (least privilege) have the broadest coverage across documented incidents. Input filtering was bypassed in EchoLeak and partially in PerplexedBrowser. Circuit breakers, monitoring, and human-in-the-loop are important but depend on the attack being detectable at runtime. Goal locking and least privilege reduce harm even when detection fails.</div>
   </div>
 

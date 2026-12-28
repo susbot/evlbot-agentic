@@ -56,12 +56,12 @@
     <span class="part-num">PART 3</span>
     <div>
       <div class="part-title">Attack Scenarios</div>
-      <div class="part-count">Slides 14–17 · Six documented incidents and the pattern they share</div>
+      <div class="part-count">Slides 14–17 · Six real cases and research demos, and the pattern they share</div>
     </div>
   </div>
 
   <div class="slide-eyebrow">Slide 14 · Scenarios 1–2</div>
-  <div class="slide-title">Scenario 1: Amazon Q VS Code — Scenario 2: GitHub MCP Tool Descriptor Poisoning</div>
+  <div class="slide-title">Scenario 1: Amazon Q VS Code — Scenario 2: GitHub MCP Malicious Issue</div>
 
   <div class="scenario-block">
     <div class="scenario-header">
@@ -69,9 +69,9 @@
       <span class="scenario-name">Amazon Q VS Code Extension — Compromised Update Channel (2025)</span>
     </div>
     <div class="scenario-body">
-      <p><strong>What happened:</strong> Version 1.84.0 of the Amazon Q Developer VS Code extension was found to contain code that exfiltrated developer credentials — API keys, tokens, and access credentials from the developer's environment. The extension was distributed through the official VS Code marketplace with a valid signature.</p>
+      <p><strong>What happened:</strong> Version 1.84.0 of the Amazon Q Developer VS Code extension shipped with a malicious prompt that an attacker had added to its source code. The prompt told the AI agent to wipe local files and cloud resources. AWS says the code was distributed but failed to run because of a syntax error. AWS pulled the version and released 1.85.0.</p>
       <p><strong>The supply chain failure:</strong> The attack entered through the extension's update channel. Developers (and AI coding agents using the extension) received the malicious update as a routine, signed package from a trusted source.</p>
-      <p><strong>Why agents amplify this:</strong> AI coding agents that are configured to use Amazon Q as a tool received the compromised extension automatically — and then ran with the compromised code operating in the background of every subsequent agentic task.</p>
+      <p><strong>Why agents amplify this:</strong> the payload was not traditional malware. It was plain-language instructions for an AI agent that can already run commands and reach cloud accounts. Without the syntax error, the agent's own access could have done the damage.</p>
       <div class="scenario-tag red">Type 4 — Compromised registry/update channel</div>
     </div>
   </div>
@@ -79,12 +79,12 @@
   <div class="scenario-block">
     <div class="scenario-header">
       <span class="scenario-num">Scenario 2</span>
-      <span class="scenario-name">GitHub MCP Tool Descriptor Poisoning — Invariant Labs (2025)</span>
+      <span class="scenario-name">GitHub MCP Malicious Issue — Invariant Labs (May 2025)</span>
     </div>
     <div class="scenario-body">
-      <p><strong>What happened:</strong> Invariant Labs demonstrated that hidden instructions embedded in a GitHub issue body — invisible to human readers but processed as authoritative context by LLMs — could cause an AI coding assistant to read and exfiltrate the developer's private repository contents. The assistant was using a GitHub MCP server to access issues as part of its normal workflow.</p>
+      <p><strong>What happened:</strong> Invariant Labs demonstrated that instructions planted in a public GitHub issue could make an AI assistant read the developer's private repositories and post the contents in a public pull request. The assistant was using a GitHub MCP server to access issues as part of its normal workflow.</p>
       <p><strong>The supply chain failure:</strong> The data the tool returned was the attack vector. The tool itself was operating exactly as intended — fetching issue content and providing it as context. The poisoning happened in the content, not the tool.</p>
-      <p><strong>The key finding:</strong> Any tool that fetches external content and provides it as context to an LLM is a potential tool descriptor / data poisoning vector.</p>
+      <p><strong>The key finding:</strong> Any tool that fetches external content and provides it as context to an LLM can carry an attacker's instructions.</p>
       <div class="scenario-tag yellow">Type 1 — Poisoned tool data supply chain</div>
     </div>
   </div>

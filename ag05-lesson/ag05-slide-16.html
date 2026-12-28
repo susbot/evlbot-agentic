@@ -38,7 +38,7 @@
     <div class="scenario-body">
       <p><strong>What happened:</strong> A user interacts with an AI assistant that has a code interpreter. Through a multi-turn conversation, the user gradually guides the assistant to generate code that uses Python's <code>subprocess</code> module to run a shell command — ostensibly to perform a legitimate data processing step. The generated shell command reads environment variables from the process environment, which includes internal service credentials injected by the container orchestration platform.</p>
       <p><strong>The outcome:</strong> The code executes successfully. The environment variables — including internal API tokens for downstream services — are returned in the interpreter output. The user now has credentials that were never intended to be accessible through the AI interface.</p>
-      <p><strong>The broader pattern:</strong> Security researchers have repeatedly demonstrated that many AI code interpreters, when asked to use <code>subprocess</code>, <code>os.system</code>, or shell-equivalent calls, will do so — and that the resulting subprocess inherits the full environment of the parent process, including all injected secrets.</p>
+      <p><strong>The broader pattern:</strong> Many AI code interpreters, when asked to use <code>subprocess</code>, <code>os.system</code>, or shell-equivalent calls, may do so. By default, the resulting subprocess inherits the full environment of the parent process, including all injected secrets.</p>
       <div class="scenario-tag red">Type 1 — Sandbox escape / environment variable exfiltration</div>
     </div>
   </div>

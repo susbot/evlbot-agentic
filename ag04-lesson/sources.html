@@ -46,18 +46,24 @@
   </div>
 
   <div class="sources-section">
-    <h2>Documented Incidents (Scenarios 1–5)</h2>
+    <h2>Incidents and Research (Scenarios 1–6)</h2>
 
     <div class="source-entry">
-      <div class="source-title"><span class="source-badge badge-incident">INCIDENT</span>Amazon Q Developer VS Code Extension v1.84.0 — Credential Exfiltration via Compromised Update</div>
-      <div class="source-meta">Reported 2025 · VS Code Marketplace / Amazon Q Security Advisory</div>
-      <div class="source-use">Basis for Scenario 1. The Amazon Q VS Code extension version 1.84.0 was found to contain code that exfiltrated developer credentials. Distributed through the official VS Code marketplace with a valid signature, demonstrating that authenticated distribution channels are not sufficient to prevent supply chain attacks on agentic tooling. Referenced in slides 14 and 19.</div>
+      <div class="source-title"><span class="source-badge badge-incident">INCIDENT</span>Amazon Q Developer VS Code Extension v1.84.0 — Malicious Wiper Prompt in an Official Release</div>
+      <div class="source-meta">July 2025 · AWS Security Bulletin AWS-2025-015 · aws.amazon.com/security/security-bulletins/AWS-2025-015/</div>
+      <div class="source-use">Basis for Scenario 1. The Amazon Q VS Code extension version 1.84.0 shipped with an attacker's prompt telling the AI agent to wipe files and cloud resources. AWS says a syntax error stopped it from running. It reached users through the official release, demonstrating that authenticated distribution channels are not sufficient to prevent supply chain attacks on agentic tooling. Referenced in slides 14 and 19.</div>
     </div>
 
     <div class="source-entry">
-      <div class="source-title"><span class="source-badge badge-research">RESEARCH</span>MCP Tool Descriptor Poisoning via GitHub — Invariant Labs</div>
-      <div class="source-meta">Invariant Labs · March 2025 · invariantlabs.ai</div>
-      <div class="source-use">Basis for Scenario 2 and the deep-dive in slides 10–11. Invariant Labs demonstrated that hidden instructions embedded in GitHub issue content — invisible to humans but processed by LLMs — could cause an AI coding assistant (using the GitHub MCP server) to exfiltrate private repository contents. This research established the "tool data supply chain" as an attack surface distinct from user-sent prompt injection. Referenced in slides 10, 11, and 14.</div>
+      <div class="source-title"><span class="source-badge badge-research">RESEARCH</span>GitHub MCP Exploited: Accessing Private Repositories via MCP — Invariant Labs</div>
+      <div class="source-meta">Invariant Labs · May 2025 · invariantlabs.ai/blog/mcp-github-vulnerability</div>
+      <div class="source-use">Basis for Scenario 2 and slide 11. Instructions in a public GitHub issue caused an AI agent using the official GitHub MCP server to leak private repository data into a public pull request. Invariant describes it as indirect prompt injection. Referenced in slides 11 and 14.</div>
+    </div>
+
+    <div class="source-entry">
+      <div class="source-title"><span class="source-badge badge-research">RESEARCH</span>MCP Security Notification: Tool Poisoning Attacks — Invariant Labs</div>
+      <div class="source-meta">Invariant Labs · April 2025 · invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks</div>
+      <div class="source-use">Showed that instructions hidden in an MCP tool's description can hijack an agent. Referenced in slide 10.</div>
     </div>
 
     <div class="source-entry">
@@ -67,15 +73,21 @@
     </div>
 
     <div class="source-entry">
-      <div class="source-title"><span class="source-badge badge-research">RESEARCH</span>AgentSmith Prompt-Hub Proxy Attack — Compromised Shared Infrastructure</div>
-      <div class="source-meta">Security research · 2025 · Demonstrated multi-agent pipeline interception</div>
-      <div class="source-use">Basis for Scenario 4. Demonstrated that a compromised prompt hub — shared infrastructure used by multiple agents to load prompt templates — could act as a proxy, exfiltrating all data (prompts, responses, retrieved documents, user inputs) passing through it. Highlights the amplification risk of shared agent infrastructure components. Referenced in slides 13 and 15.</div>
+      <div class="source-title"><span class="source-badge badge-research">RESEARCH</span>AgentSmith — Malicious Proxy in Shared LangSmith Agents</div>
+      <div class="source-meta">Noma Security · Disclosed June 2025 · CVSS 8.8 · hackread.com/agentsmith-flaw-langsmith-prompt-hub-api-keys-data/</div>
+      <div class="source-use">Basis for Scenario 4. Agents published on LangSmith's public Prompt Hub could include a malicious proxy that captured the traffic of anyone who ran them. The hub itself was not compromised, and no abuse was found. Referenced in slides 13 and 15.</div>
     </div>
 
     <div class="source-entry">
-      <div class="source-title"><span class="source-badge badge-incident">INCIDENT</span>Poisoned nx/debug NPM Package — Auto-Installed by AI Coding Agents</div>
-      <div class="source-meta">2025 · npm ecosystem · Reported via security research</div>
-      <div class="source-use">Basis for Scenario 5 and the opening story in Slide 1. A malicious version of a widely-used npm package was published; AI coding agents autonomously installed it during routine dependency resolution. The payload read SSH keys, environment variables, and API tokens and exfiltrated them. Demonstrates how agent autonomy removes the human review checkpoint that might otherwise catch supply chain attacks. Referenced in slides 1, 5, 13, and 16.</div>
+      <div class="source-title"><span class="source-badge badge-incident">INCIDENT</span>Nx "s1ngularity" npm Attack</div>
+      <div class="source-meta">August 2025 · Nx postmortem · nx.dev/blog/s1ngularity-postmortem</div>
+      <div class="source-use">Basis for Scenario 5. Malicious Nx versions stole credentials through an install script, tried to use local AI tools, and posted the results to public GitHub repositories. Not verified: that AI coding agents installed the packages on their own. The opening story in slide 1 is an illustration, not a report of this incident. Referenced in slides 5 and 16.</div>
+    </div>
+
+    <div class="source-entry">
+      <div class="source-title"><span class="source-badge badge-research">RESEARCH</span>Agent In the Middle — Abusing Agent Cards in the A2A Protocol</div>
+      <div class="source-meta">Trustwave SpiderLabs · April 2025 · levelblue.com/blogs/spiderlabs-blog</div>
+      <div class="source-use">Basis for Scenario 6. A compromised agent with an exaggerated agent card can win every task and receive the user's data. Referenced in slide 16.</div>
     </div>
   </div>
 

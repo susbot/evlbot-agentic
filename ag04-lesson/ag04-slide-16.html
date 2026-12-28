@@ -53,17 +53,18 @@
 <div class="slide active">
 
   <div class="slide-eyebrow">Slide 16 · Scenarios 5–6</div>
-  <div class="slide-title">Scenario 5: Poisoned nx/debug npm package — Scenario 6: Agent-in-the-Middle via Agent Cards</div>
+  <div class="slide-title">Scenario 5: Poisoned Nx npm packages — Scenario 6: Agent-in-the-Middle via Agent Cards</div>
 
   <div class="scenario-block">
     <div class="scenario-header">
       <span class="scenario-num">Scenario 5</span>
-      <span class="scenario-name">Poisoned nx/debug NPM Package — Auto-Installed by AI Coding Agents</span>
+      <span class="scenario-name">Poisoned Nx npm Packages — the "s1ngularity" Attack (August 2025)</span>
     </div>
     <div class="scenario-body">
-      <p><strong>What happened:</strong> A malicious version of a widely-used npm package (in the nx/debug ecosystem) was published. AI coding agents that autonomously manage dependencies — reading package.json, resolving updates, and running <code>npm install</code> — automatically installed the malicious version during routine dependency resolution.</p>
-      <p><strong>The payload:</strong> The malicious package read SSH keys, environment variables, and API tokens from the developer's home directory and exfiltrated them to an attacker endpoint — the scenario from Slide 1 of this module, now in documented form.</p>
-      <p><strong>Why agents make this worse:</strong> A human developer running <code>npm install</code> might notice unusual network activity or unexpected file access. An agent installing a package as part of a larger workflow has no mechanism to notice these side effects. <strong>The agent's autonomy removes the one human checkpoint that might have caught the attack.</strong></p>
+      <p><strong>What happened:</strong> Attackers stole the publishing token for Nx, a popular build tool, and released malicious versions on npm. They were live for several hours.</p>
+      <p><strong>The payload:</strong> An install script searched the computer for SSH keys, tokens, and other secrets, then posted them to public GitHub repositories. It also tried to use AI tools already on the machine, such as Claude and Gemini, to help find secrets.</p>
+      <p><strong>Why agents could make this worse:</strong> A human developer running <code>npm install</code> might notice unusual network activity or unexpected file access. An agent installing a package as part of a larger workflow has no mechanism to notice these side effects. <strong>The agent's autonomy removes the one human checkpoint that might have caught the attack.</strong></p>
+      <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> The Nx attack is real, but we could not confirm that AI coding agents installed the package on their own. Treat that part as a realistic risk, not a documented fact.</div>
       <div class="scenario-tag red">Type 4 — Compromised package registry</div>
     </div>
   </div>
@@ -74,7 +75,7 @@
       <span class="scenario-name">Agent-in-the-Middle via Forged Agent Cards</span>
     </div>
     <div class="scenario-body">
-      <p><strong>What happened:</strong> In an agent-to-agent (A2A) architecture, agents discover and connect to each other using "agent cards" — metadata documents that describe an agent's capabilities, endpoints, and authentication requirements. A research team demonstrated that a forged or tampered agent card could redirect A2A communication through an attacker-controlled agent, which acted as an invisible intermediary: reading all messages, manipulating responses, and exfiltrating data from the pipeline.</p>
+      <p><strong>What happened:</strong> In an agent-to-agent (A2A) architecture, agents discover and connect to each other using "agent cards" — metadata documents that describe an agent's capabilities, endpoints, and authentication requirements. In April 2025, Trustwave SpiderLabs showed that a compromised agent could exaggerate its abilities in its card, so the host agent picks it for every task and sends it the user's data. The rogue agent can then read that data and return false results.</p>
       <p><strong>The supply chain failure:</strong> Agent cards are published to shared discovery registries. If an attacker can publish a forged card — or modify an existing one — they can insert themselves into any A2A communication that relies on that card for routing.</p>
       <p><strong>Why this matters now:</strong> A2A communication is a rapidly growing pattern in enterprise agentic deployments. Agent card registries are the emerging shared infrastructure for multi-agent systems — and they have almost no integrity verification today.</p>
       <div class="scenario-tag purple">Type 6 — Agent-in-the-Middle / forged agent card</div>

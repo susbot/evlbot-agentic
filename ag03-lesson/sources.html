@@ -47,15 +47,15 @@
 
     <div class="source-item">
       <div class="source-title">15 Ways to Break Your Copilot — Black Hat USA 2024</div>
-      <div class="source-meta">Security Research · BHUSA 2024 · Microsoft Copilot</div>
-      <div class="source-desc">Presented at Black Hat USA 2024, this research systematically documented privilege abuse paths in Microsoft Copilot deployments, including un-scoped privilege inheritance where Copilot passed broad organizational access context to plugins and sub-agents rather than narrowly scoped delegations. Cited in the OWASP ASI03 references as a key real-world example of Type 1 vulnerability exploitation.</div>
+      <div class="source-meta">Michael Bargury, Zenity · Black Hat USA 2024 · labs.zenity.io/p/links-materials-15-ways-break-copilot</div>
+      <div class="source-desc">Presented at Black Hat USA 2024, this research covered insecure defaults in Microsoft Copilot Studio, including bots that run with their maker's credentials and bots reachable without a login. Cited in the OWASP ASI03 references as a key real-world example of Type 1 vulnerability exploitation.</div>
       <div class="source-used">Used in: Slides 5, 11</div>
     </div>
 
     <div class="source-item">
-      <div class="source-title">CVE-2025-31491 — Privilege Escalation via Agent Delegation</div>
-      <div class="source-meta">National Vulnerability Database · 2025</div>
-      <div class="source-desc">A published CVE documenting a privilege escalation path in an agentic system where task delegation did not enforce scope boundaries. A low-privilege principal could trigger a delegation chain that ultimately executed actions at a higher privilege level than the original requester was authorized for. Demonstrates that un-scoped privilege inheritance is now being formally tracked and assigned CVEs.</div>
+      <div class="source-title">CVE-2025-31491 — AutoGPT Cross-Domain Credential Leak</div>
+      <div class="source-meta">National Vulnerability Database · April 2025 · nvd.nist.gov/vuln/detail/CVE-2025-31491</div>
+      <div class="source-desc">AutoGPT versions before 0.6.1 leaked cookies and protected headers to other domains when requests were redirected (CWE-200, CVSS 8.6). Used as a related example of agent credentials reaching the wrong place.</div>
       <div class="source-used">Used in: Slide 11</div>
     </div>
 

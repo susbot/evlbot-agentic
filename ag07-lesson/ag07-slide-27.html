@@ -32,7 +32,7 @@
 
   <div class="block">
     <div class="block-label purple">MCP and A2A security models (2024–2025)</div>
-    <p>Anthropic's Model Context Protocol (MCP) specifies a standard for LLM-to-tool communication. Google's Agent-to-Agent (A2A) protocol addresses agent-to-agent task delegation. Both include identity and capability concepts — but neither mandates cryptographic message signing in their baseline specifications as of early 2025. Security researchers demonstrated in 2024 that MCP tool responses could be tampered with when the underlying transport lacked integrity protection.</p>
+    <p>Anthropic's Model Context Protocol (MCP) specifies a standard for LLM-to-tool communication. Google's Agent-to-Agent (A2A) protocol addresses agent-to-agent task delegation. Both include identity and capability concepts — but neither mandates cryptographic message signing in their baseline specifications as of early 2025. In principle, MCP tool responses can be tampered with when the underlying transport lacks integrity protection. (We could not find a specific public source for a documented case.)</p>
     <p>The emerging consensus in the agent security community is that the security properties of these protocols depend entirely on how they are deployed: TLS, mTLS, and message signing are implementation choices that protocol specifications leave to deployers. This creates a standards gap — the protocol exists but the security guarantees don't automatically follow from using it.</p>
   </div>
 

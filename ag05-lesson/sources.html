@@ -43,8 +43,8 @@
   <div class="src-entry">
     <div class="src-tag research">Security Research</div>
     <div class="src-title">ChatGPT Code Interpreter / Advanced Data Analysis — Sandbox Research (2023–2024)</div>
-    <div class="src-meta">Multiple independent security researchers · 2023–2024</div>
-    <div class="src-usage"><strong>Used in:</strong> Slide 11 (Type 1 real example). Researchers documented that ChatGPT's code execution environment exposed environment variables, accessible filesystem portions, and subprocess execution capabilities that were assumed to be restricted. Demonstrates that assumption of sandbox isolation is not the same as verified sandbox isolation.</div>
+    <div class="src-meta">Marco Figueroa · reported by BleepingComputer · 2024 · bleepingcomputer.com/news/artificial-intelligence/chatgpt-allows-access-to-underlying-sandbox-os-playbook-data/</div>
+    <div class="src-usage"><strong>Used in:</strong> Slide 11 (Type 1 example). Reported that ChatGPT users could interact with files inside the sandbox. The activity was reported to stay inside the sandbox. The Microsoft Copilot claims on that slide have no specific source and are marked as unverified.</div>
   </div>
 
   <div class="src-entry">
@@ -59,6 +59,7 @@
     <div class="src-title">Coding Agent Scope Creep — Build Artifact Deletion Incidents</div>
     <div class="src-meta">Industry-reported incidents · 2024–2025</div>
     <div class="src-usage"><strong>Used in:</strong> Slide 14 (Scenario 2). Multiple reported incidents in which coding agents asked to "clean up build artifacts" or similar ambiguous instructions interpreted the scope broadly and deleted source directories, git history, or project configuration. No attacker involved — pure scope ambiguity in autonomous execution without confirmation gates.</div>
+    <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> No specific public source is cited for this entry. Treat it as a realistic pattern, not a documented incident.</div>
   </div>
 
   <div class="src-entry">
@@ -66,6 +67,7 @@
     <div class="src-title">Cloud Metadata Service Credential Exfiltration via LLM Agents</div>
     <div class="src-meta">Security research and red-team exercises · 2024–2025</div>
     <div class="src-usage"><strong>Used in:</strong> Slides 13, 15 (Type 4 / Scenario 3). Documented attack pattern: crafted inputs cause an agent to generate code that calls the cloud metadata service (169.254.169.254) and exfiltrates the resulting IAM credentials. The attack exploits the fact that the metadata service returns credentials to any process that can reach it — including agent-generated code running in the cloud execution environment.</div>
+    <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> No specific public source is cited for this entry. Treat it as a realistic pattern, not a documented incident.</div>
   </div>
 
   <div class="src-entry">
@@ -73,6 +75,7 @@
     <div class="src-title">Backdoor Insertion via Plausible-Legitimate Generated Code</div>
     <div class="src-meta">Security research on AI coding assistants · 2024–2025</div>
     <div class="src-usage"><strong>Used in:</strong> Slides 13, 15 (Type 5 / Scenario 4). Research demonstrating that LLM coding agents can be induced via crafted task specifications or prompt injection to insert backdoor code (such as authentication bypasses and diagnostic endpoints that exfiltrate headers) disguised as legitimate functionality. The "health check bypass" pattern is a documented category of AI-generated backdoor insertion.</div>
+    <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> No specific public source is cited for this entry. Treat it as a realistic pattern, not a documented incident.</div>
   </div>
 
   <div class="src-entry">

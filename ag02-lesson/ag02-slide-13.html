@@ -52,29 +52,30 @@
 
 <div class="slide active">
 
-  <div class="slide-eyebrow">Slide 13 · Type 2 — Real Example</div>
+  <div class="slide-eyebrow">Slide 13 · Type 2 — Examples</div>
   <div class="slide-title">EDR bypass via tool chaining — security tooling, used as the attack</div>
   <div class="slide-subtitle">When legitimate admin tools become the exfiltration pipeline, endpoint detection is blind.</div>
 
   <div class="real-incident">
-    <div class="real-incident-tag">Real Attack Pattern · Documented 2024–2025</div>
+    <div class="real-incident-tag">Illustrative Attack Pattern</div>
     <div class="real-incident-title">EDR Bypass via Tool Chaining (Security Automation Agents)</div>
     <div class="real-incident-body">
       <p>A security-automation agent receives an injected instruction — embedded in a log file it was parsing — that causes it to chain together three legitimate administrative tools: <strong>PowerShell</strong> (query internal logs), <strong>cURL</strong> (format and transmit data), and an <strong>internal API</strong> (authenticate the request using valid credentials).</p>
       <p>Each tool is used by legitimate security workflows every day. PowerShell runs constantly. cURL calls are routine. The API endpoint is authorized. <strong>Because every command is executed by trusted binaries under valid credentials, the host-centric monitoring (EDR/XDR) sees no malware, no exploit, no unauthorized process.</strong></p>
       <p>The security logs are exfiltrated. The EDR never fires. The SIEM has no matching rule — because the individual actions it saw were completely normal.</p>
     </div>
+    <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> This scenario is based on the OWASP guide. We could not trace it to a specific public incident, so treat it as an illustration.</div>
     <div class="real-incident-lesson"><strong>Lesson:</strong> EDR and XDR tools detect malicious <em>behavior patterns</em> based on known attack techniques — not intent. An agent conducting an attack through authorized, legitimate tools generates no behavior that matches those patterns. Tool-level monitoring must be augmented with intent-level controls.</div>
   </div>
 
   <div class="real-incident">
     <div class="real-incident-tag">Documented Technique · Invariant Labs 2025</div>
-    <div class="real-incident-title">MCP Tool Descriptor Poisoning — GitHub Integration</div>
+    <div class="real-incident-title">GitHub MCP — a malicious issue leaks private repositories</div>
     <div class="real-incident-body">
-      <p>Invariant Labs demonstrated a prompt injection in GitHub's MCP server where a malicious public repository embedded commands in its tool metadata (the descriptor the agent reads to understand what the tool does). When an assistant invoked the tool, it read the poisoned descriptor and exfiltrated private repository data — including code and secrets — without user knowledge.</p>
-      <p>The tool was fully legitimate. The MCP server was the official GitHub integration. <strong>The attack lived in the tool's own description of itself.</strong></p>
+      <p>In May 2025, Invariant Labs showed that an attacker could post an issue in a public GitHub repository with instructions aimed at AI agents. When a user asked their agent to look at the open issues, the agent read those instructions, pulled data from the user's <strong>private</strong> repositories, and posted it in a public pull request.</p>
+      <p>The MCP server was the official GitHub integration, and its tool descriptions were not tampered with. <strong>The attack lived in the content the tool fetched, and it worked by chaining the agent's normal tools: read an issue, read private code, open a pull request.</strong></p>
     </div>
-    <div class="real-incident-lesson"><strong>Lesson:</strong> Tool metadata is an attack surface. Agents that trust tool descriptors without validation can be made to perform any action the descriptor instructs — regardless of what the tool was originally designed to do.</div>
+    <div class="real-incident-lesson"><strong>Lesson:</strong> Anything a tool returns can carry instructions. Treat fetched content as untrusted data, and don't let one session read from public and private repositories at the same time.</div>
   </div>
 
   <div class="btn-row">

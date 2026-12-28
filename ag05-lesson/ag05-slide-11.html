@@ -28,10 +28,10 @@
 <div class="slide active">
 
   <div class="slide-eyebrow">Slide 11 · Type 1 — Real Example</div>
-  <div class="slide-title">ChatGPT Code Interpreter / Advanced Data Analysis: demonstrated sandbox escapes and host filesystem access (2023–2024)</div>
-  <div class="slide-subtitle">The most widely deployed AI code execution environment has been the subject of multiple documented escape demonstrations.</div>
+  <div class="slide-title">ChatGPT Code Interpreter / Advanced Data Analysis: how much can code see inside the sandbox?</div>
+  <div class="slide-subtitle">Researchers could look around inside the sandbox far more than most users expected. That is not the same as escaping it.</div>
 
-  <div class="source-tag">📄 Multiple security researchers · 2023–2024 · ChatGPT Code Interpreter sandbox research</div>
+  <div class="source-tag">📄 Marco Figueroa · reported by BleepingComputer · 2024</div>
 
   <div class="incident-timeline">
 
@@ -47,7 +47,7 @@
       <div class="timeline-dot red"></div>
       <div>
         <div class="timeline-label">What researchers found</div>
-        <div class="timeline-text">Multiple security researchers demonstrated that the sandbox isolation was incomplete. Generated code could read environment variables containing internal OpenAI infrastructure details, access portions of the host filesystem not intended to be visible to users, and in some cases interact with the underlying container environment in ways that exceeded the intended isolation boundary.</div>
+        <div class="timeline-text">Security researcher Marco Figueroa found that ChatGPT users could browse and interact with files inside the sandbox to a surprising degree. The report said the activity stayed inside the sandbox, and that the access may be a design choice by OpenAI. We found no confirmed escape to the host system.</div>
       </div>
     </div>
 
@@ -56,14 +56,15 @@
       <div>
         <div class="timeline-label">The Bing/Copilot code execution research</div>
         <div class="timeline-text">Researchers demonstrated that Microsoft Copilot's code execution features could be manipulated through crafted inputs to execute code that read host environment variables and attempted outbound connections — behaviors outside the intended execution scope. In several demonstrations, injected instructions via documents caused the code interpreter to run attacker-specified operations.</div>
+        <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> We could not find a specific public source for these Copilot claims.</div>
       </div>
     </div>
 
     <div class="timeline-item">
       <div class="timeline-dot purple"></div>
       <div>
-        <div class="timeline-label">The pattern across all demonstrations</div>
-        <div class="timeline-text">In every case, the sandbox boundary was assumed to be stronger than it was. Code running inside the interpreter had more access than users or operators expected — to environment variables, to filesystem paths, to network (in some configurations), and to host process information. <strong>The assumption of sandbox isolation is not the same as verified sandbox isolation.</strong></div>
+        <div class="timeline-label">The takeaway</div>
+        <div class="timeline-text">Code in an interpreter can often see more than users expect, such as files and settings inside its own environment. Never put secrets there. <strong>The assumption of sandbox isolation is not the same as verified sandbox isolation.</strong></div>
       </div>
     </div>
 

@@ -42,14 +42,14 @@
   <div class="src-entry">
     <div class="src-tag research">Foundational Research</div>
     <div class="src-title">Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injections</div>
-    <div class="src-meta">Greshake, Abdelnabi, Micheli, Cinà, Fritz, Backes · arXiv:2302.12173 · 2023</div>
+    <div class="src-meta">Greshake, Abdelnabi, Mishra, Endres, Holz, Fritz · arXiv:2302.12173 · 2023</div>
     <div class="src-usage"><strong>Used in:</strong> Slides 10, 27 (RAG poisoning via crawled web content, indirect prompt injection framework). The foundational paper establishing indirect prompt injection as a distinct attack class. Included demonstrations against production systems (Bing Chat/Copilot) where web-retrieved content poisoned the model's context to exfiltrate user data. Directly established the theoretical basis for Type 1 and Type 4 AG06 vulnerability categories.</div>
   </div>
 
   <div class="src-entry">
     <div class="src-tag incident">Documented Incident</div>
     <div class="src-title">Persistent Memory Injection via ChatGPT Long-Term Memory Feature</div>
-    <div class="src-meta">Johann Rehberger · embrace-the-red.com · 2024</div>
+    <div class="src-meta">Johann Rehberger · embracethered.com · 2024</div>
     <div class="src-usage"><strong>Used in:</strong> Slides 11, 27 (Type 3 — preference/profile poisoning real example). Researcher demonstrated that ChatGPT's persistent memory feature could be abused via indirect prompt injection — malicious content in processed documents caused the model to write false persistent facts that survived across all future sessions. OpenAI partially patched the issue. This is the first documented instance of cross-session memory persistence attack against a production AI assistant.</div>
   </div>
 
@@ -58,6 +58,7 @@
     <div class="src-title">Indirect Prompt Injection via Retrieved Documents in RAG Systems</div>
     <div class="src-meta">Multiple researchers · 2024–2025</div>
     <div class="src-usage"><strong>Used in:</strong> Slides 10, 12, 14 (RAG poisoning and indirect ingestion patterns). Multiple independent research groups demonstrated that enterprise RAG systems with automated document ingestion are vulnerable to poisoning via carefully crafted documents that score high semantic similarity for target queries. Demonstrated against enterprise knowledge base deployments, customer support RAG systems, and automated email processing pipelines.</div>
+    <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> No specific public source is cited for this entry. Treat it as a realistic pattern, not a documented incident.</div>
   </div>
 
   <div class="src-entry">
@@ -65,6 +66,7 @@
     <div class="src-title">Cross-Tenant Data Leakage in Shared Vector Database Deployments</div>
     <div class="src-meta">Security research and penetration testing reports · 2024–2025</div>
     <div class="src-usage"><strong>Used in:</strong> Slides 13, 15 (Type 6 — memory extraction, Scenario 3). Documented finding pattern from security assessments of multi-tenant RAG deployments: application-layer tenant filtering in shared vector stores can be bypassed by prompt injection that instructs the agent to perform unscoped queries. Demonstrated data leakage across tenant namespaces without any privileged access. Primary mitigation is database-level namespace isolation rather than application-layer filtering.</div>
+    <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> No specific public source is cited for this entry. Treat it as a realistic pattern, not a documented incident.</div>
   </div>
 
   <div class="src-entry">
@@ -72,6 +74,7 @@
     <div class="src-title">Multi-Agent Memory Contamination — Shared Memory Store Attack Patterns</div>
     <div class="src-meta">Security research on agentic pipelines · 2024–2025</div>
     <div class="src-usage"><strong>Used in:</strong> Slides 12, 15 (Type 5 — multi-agent contamination, Scenario 4). Documented attack pattern in multi-agent systems where a poisoned write to a shared memory or knowledge store propagates across all agents that read from it. Particularly relevant for agent orchestration frameworks that use a common memory bus or shared vector store for inter-agent coordination.</div>
+    <div class="unverified-note" style="border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:0.9em;line-height:1.6;"><strong style="color:#f59e0b;">&#x26A0;&#xFE0F; Not independently verified.</strong> No specific public source is cited for this entry. Treat it as a realistic pattern, not a documented incident.</div>
   </div>
 
   <div class="src-entry">

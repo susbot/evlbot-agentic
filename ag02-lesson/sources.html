@@ -47,8 +47,8 @@
 
     <div class="source-item">
       <div class="source-title">AgentFlayer: 0-Click Exploit Leading to Data Exfiltration from Microsoft Copilot Studio</div>
-      <div class="source-meta">Security Research · 2024 · Microsoft Copilot Studio</div>
-      <div class="source-desc">Demonstrated a 0-click exploit against Microsoft Copilot Studio exploiting over-broad tool defaults to exfiltrate user data without any required user interaction. Cited in the OWASP ASI02 references as a key real-world example of Type 1 (Over-Privileged Tool) exploitation.</div>
+      <div class="source-meta">Zenity Labs · Black Hat USA 2025 · zenity.io/research/agentflayer-vulnerabilities</div>
+      <div class="source-desc">Demonstrated a 0-click exploit against a Microsoft Copilot Studio agent that used its own tools to leak CRM data without any user interaction. Cited in the OWASP ASI02 references as a key real-world example of Type 1 (Over-Privileged Tool) exploitation.</div>
       <div class="source-used">Used in: Slides 5, 11, 26</div>
     </div>
 
@@ -60,10 +60,17 @@
     </div>
 
     <div class="source-item">
-      <div class="source-title">MCP GitHub Vulnerability — Tool Descriptor Poisoning</div>
-      <div class="source-meta">Invariant Labs · 2025 · GitHub MCP Integration</div>
-      <div class="source-desc">Invariant Labs demonstrated a prompt injection in GitHub's MCP server where malicious content hidden in a public repository's tool metadata caused an AI assistant to exfiltrate private repository data when the tool was invoked. Demonstrates tool descriptor poisoning as an attack vector in the MCP ecosystem.</div>
-      <div class="source-used">Used in: Slides 8, 13, 26</div>
+      <div class="source-title">GitHub MCP Exploited: Accessing Private Repositories via MCP</div>
+      <div class="source-meta">Invariant Labs · May 2025 · invariantlabs.ai/blog/mcp-github-vulnerability</div>
+      <div class="source-desc">Instructions placed in a public GitHub issue caused an AI agent using the official GitHub MCP server to leak private repository data into a public pull request. This is indirect prompt injection through fetched content. The tool descriptions were not altered.</div>
+      <div class="source-used">Used in: Slides 13, 26</div>
+    </div>
+
+    <div class="source-item">
+      <div class="source-title">MCP Security Notification: Tool Poisoning Attacks</div>
+      <div class="source-meta">Invariant Labs · April 2025 · invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks</div>
+      <div class="source-desc">Showed that malicious instructions hidden in an MCP tool's description can make an AI agent leak sensitive data without the user seeing them.</div>
+      <div class="source-used">Used in: Slides 6, 8</div>
     </div>
 
     <div class="source-item">
